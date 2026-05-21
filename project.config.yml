@@ -1,0 +1,165 @@
+# Koffee - Project Configuration
+# Generated: 2026-05-21
+
+# === Core Project Settings ===
+project:
+  name: "Koffee"
+  language: "TypeScript"
+  framework: "Next.js"
+  namespace: "" # No monorepo namespace
+
+# === Git Configuration ===
+git:
+  repo: "w4r10ck/koffee" # Update if you create a GitHub repo later
+  main_branch: "main"
+  develop_branch: "develop" # Optional: create if you use gitflow
+
+# === Team ===
+team:
+  cto_name: "Jay" # Used in approval markers and teaching mode
+
+# === Directory Paths ===
+paths:
+  # Source code
+  src_dir: "src"
+  web_app_dir: "src"
+
+  # Documentation & Planning
+  docs: "docs/"
+  planning: "docs/planning/"
+  architecture: "docs/architecture/"
+  development: "docs/development/"
+  security: "docs/security/"
+  archive: "docs/archive/"
+  research: "docs/research/"
+
+  # Sprint & Backlog
+  sprints: "sprints/"
+  sprints_doc: "docs/planning/SPRINTS.md"
+  backlog_ledger: "docs/planning/BACKLOG_LEDGER.md"
+  bug_backlog: "docs/planning/BUG_BACKLOG.md"
+  rejections: "docs/planning/HANDOFF_REJECTIONS.md"
+
+  # Planning Subdirectories
+  drafts: "docs/planning/drafts/"
+  validation: "docs/planning/validation/"
+  handoffs: "docs/planning/_handoffs/"
+
+  # Architecture
+  decisions: "docs/architecture/DECISIONS.md"
+  future_considerations: "docs/architecture/FUTURE_CONSIDERATIONS.md"
+
+  # Development
+  technical_debt: "docs/development/TECHNICAL_DEBT.md"
+  feature_matrix: "docs/planning/FEATURE_MATRIX.md"
+  roadmap: "docs/planning/ROADMAP.md"
+  non_goals: "docs/NON_GOALS.md"
+
+  # Web App Specific
+  changelog: "src/data/changelog.json"
+  changelog_deploy_copy: "public/changelog.json"
+  package_json: "package.json"
+
+  # Additional Documentation
+  user_guide: "docs/USER_GUIDE.md"
+  vision: "docs/VISION.md"
+  testing_doc: "docs/development/TESTING.md"
+  architecture_doc: "docs/architecture/ARCHITECTURE.md"
+
+  # Security
+  security_changelog: "docs/security/SECURITY_CHANGELOG.md"
+  security_reports: "docs/security/reports/"
+  file_hashes: "docs/security/FILE_HASHES.md"
+  sbom_output: "docs/security/sbom/"
+
+  # Bugs & Design
+  bugs_screenshots: "docs/planning/screenshots/"
+  design_reviews: "docs/planning/design-reviews/"
+  releases: "docs/releases/"
+
+  # Engagements (feature tracking)
+  engagements: "docs/planning/engagements/"
+
+  # Memory (agent learning)
+  memory_architecture: "docs/planning/_memory/architecture.md"
+  memory_conventions: "docs/planning/_memory/conventions.md"
+
+  # Agent Infrastructure
+  copilot_instructions: ".github/instructions/"
+  instructions_dir: ".github/instructions"
+
+# === Build & Test Commands ===
+commands:
+  # Package manager (adjust if using pnpm or yarn)
+  install: "npm install"
+
+  # Development
+  dev: "npm run dev"
+  build: "npm run build"
+
+  # Testing
+  test: "npm test"
+  test_unit: "npm run test:unit"
+  test_e2e: "npm run test:e2e"
+  test_coverage: "npm run test:coverage"
+  coverage_store: "npm run test:coverage -- --testPathPattern=store"
+  coverage_web: "npm run test:coverage -- --testPathPattern=components"
+  e2e: "npm run test:e2e"
+
+  # Quality
+  lint: "npm run lint"
+  typecheck: "npx tsc --noEmit"
+  format: "npm run format"
+
+  # Web specific
+  bundle_analyze: "npm run analyze"
+
+# === Quality Thresholds ===
+quality:
+  coverage:
+    store: 80 # High bar for critical business logic
+    web: 60 # Moderate for UI components
+
+  bundle:
+    max_size_kb: 500 # Adjust based on your needs
+    warn_size_kb: 400
+
+  performance:
+    max_build_time_seconds: 120
+
+# === Security Configuration ===
+security:
+  license_gate: true # Block builds on license violations
+  license_allowlist: "MIT,Apache-2.0,BSD-3-Clause,ISC"
+  license_denylist: "GPL,AGPL,SSPL"
+  sbom_format: "cyclonedx-json" # cyclonedx-json | spdx
+  tracked_files: "src/**/*.ts,src/**/*.tsx,public/**/*"
+
+# === Platform & Deployment ===
+platform:
+  type: "web" # web | mobile | api | cli
+  target: "azure-swa" # Or vercel, netlify, github-pages, none
+  test_workflow: "deploy-test.yml" # GitHub Actions workflow name
+
+# === Editor Configuration ===
+editor:
+  target: "both" # vscode | claude | both
+
+# === ID Prefixes ===
+ids:
+  bug_prefix: "BUG"
+  rejection_prefix: "REJ"
+  item_prefix: "ITEM"
+  engagement_prefix: "ENG"
+
+# === Escalation Rules ===
+escalation:
+  def_warning_sprints: 3 # Warn when item deferred 3+ times
+  def_escalate_sprints: 5 # Escalate when deferred 5+ times
+  age_stale_sprints: 10 # Flag as stale after 10 sprints
+
+# === Miscellaneous ===
+tokens: "" # Placeholder for custom token definitions
+
+# === Setup Status ===
+setup_complete: true # Onboarding complete! 2026-05-21
